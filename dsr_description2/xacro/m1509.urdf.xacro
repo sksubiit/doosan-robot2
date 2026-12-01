@@ -7,7 +7,7 @@
   <xacro:arg name="namespace"           default=""/>
 
   <!-- gripper control argument -->
-  <xacro:arg name="gripper"             default="none"/>         <!-- none | robotique -->
+  <xacro:arg name="gripper"             default="none"/>         <!-- none | robotiq_2f85 | hande_on_ft -->
   <xacro:arg name="gripper_prefix"      default=""/>             <!-- ex) dsr01_ -->
   <xacro:arg name="gripper_parent_link" default="link_6"/>
 
@@ -114,6 +114,12 @@
       max_force="235.0"
       mock_sensor_commands="true" />
 
+  </xacro:if>
+
+  <!-- Robotiq Hand-E on the F/T sensor as a rigid tool (visual + collision only). Off by default. -->
+  <xacro:if value="${gr == 'hande_on_ft'}">
+    <xacro:include filename="$(find dsr_description2)/gripper/hande_tool.xacro"/>
+    <xacro:hande_on_ft parent="$(arg gripper_parent_link)" prefix="$(arg gripper_prefix)"/>
   </xacro:if>
 
   </xacro:unless>

@@ -1,0 +1,20 @@
+# Robotiq Hand-E (S/N D-12709), bench-validated 2026-12-01 on this adapter.
+# Launch with:  ros2 launch dsr_robotiq2f gripper.launch.py config:=hande.yaml
+gripper:
+  ros__parameters:
+    port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5C6A015350-if00
+    slave_id: 9
+    baudrate: 115200
+    poll_rate_hz: 50.0          # keep >= ~5 Hz or the gripper raises fault 9 (watchdog)
+    joint_name: hande_finger_width
+    device_name: robotiq_hande
+    max_opening: 0.050          # 50 mm inner distance between the fingertips, measured by the user
+    raw_open: 3                 # measured: fully open
+    raw_closed: 249             # measured: closed with nothing in the jaws
+    default_speed: 100
+    default_force: 60
+    max_speed: 255
+    max_force: 120              # raw 0-255 cap; conservative until force is calibrated
+    max_effort_n: 185.0         # UNVERIFIED: N that maps to raw force 255. Check the Hand-E manual for this
+                                # unit's version (the C10 manual lists 50-525 N). Raw max_force above is the real limit.
+    auto_activate: false

@@ -78,7 +78,7 @@ def generate_launch_description():
         DeclareLaunchArgument('rt_host', default_value='', description='ROBOT_RT_IP'),
         DeclareLaunchArgument('rt_thread_policy', default_value='', description='RT thread policy: 1 SCHED_FIFO, 2 SCHED_RR, 0 SCHED_OTHER, empty keeps the default'),
         DeclareLaunchArgument('rt_thread_priority', default_value='', description='RT thread priority for rt_thread_policy (1-99 for FIFO/RR, 0 for OTHER)'),
-        DeclareLaunchArgument('gripper', default_value='none', description='GRIPPER (none|robotiq_2f85)'), # [modified]
+        DeclareLaunchArgument('gripper', default_value='none', description='GRIPPER (none|robotiq_2f85|hande_on_ft)'), # [modified]
         DeclareLaunchArgument('dynamic_yaml', default_value='', description='Use dynamic controller.yaml (true|false), empty keeps the model package default'),
     ]
 

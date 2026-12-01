@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- Robotiq Hand-E on the Robotiq F/T sensor, flange-mounted. Rigid body, no moving joints and no ros2_control:
+     the gripper itself is driven over USB/RS-485 by the dsr_robotiq2f package, not by the Doosan controller.
+     Measured by the researcher 2026-12-01: flange face -> fingertip end 195 mm, largest tool diameter 75.12 mm (cable tie ignored).
+     The collision cylinder radius 0.050 = 0.038 + 0.012 margin (same as doosan-dreamer/config/stage2.yaml `tool`).
+     Axis: +z of the parent link (link_6) points out of the flange. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="hande_on_ft" params="parent prefix length:=0.195 radius:=0.050 visual_radius:=0.038">
+
+    <link name="${prefix}hande_tool">
+      <visual>
+        <origin xyz="0 0 ${length/2}" rpy="0 0 0"/>
+        <geometry><cylinder length="${length}" radius="${visual_radius}"/></geometry>
+        <material name="${prefix}hande_tool_dark"><color rgba="0.12 0.12 0.12 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${length/2}" rpy="0 0 0"/>
+        <geometry><cylinder length="${length}" radius="${radius}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}hande_tool_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}hande_tool"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- fingertip end on the flange axis (TCP candidate; not the grasp centre) -->
+    <link name="${prefix}hande_tcp"/>
+    <joint name="${prefix}hande_tcp_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}hande_tcp"/>
+      <origin xyz="0 0 ${length}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

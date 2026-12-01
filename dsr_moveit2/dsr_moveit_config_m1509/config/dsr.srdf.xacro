@@ -78,4 +78,12 @@
     <disable_collisions link1="robotiq_85_base_link" link2="robotiq_85_right_inner_knuckle_link" reason="Adjacent"/>
     <disable_collisions link1="gripper_tcp_closed" link2="gripper_tcp_opened" reason="Adjacent"/>
   </xacro:if>
+
+  <!-- Hand-E rigid tool (gripper:=hande_on_ft). The cylinder is coaxial with joint 6, so turning joint 6 cannot change its contact with link_5. -->
+  <xacro:if value="${grip == 'hande_on_ft'}">
+    <disable_collisions link1="hande_tool" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_tool" link2="link_5" reason="User"/>
+    <disable_collisions link1="hande_tcp" link2="hande_tool" reason="Adjacent"/>
+    <disable_collisions link1="hande_tcp" link2="link_6" reason="Adjacent"/>
+  </xacro:if>
 </robot>

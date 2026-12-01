@@ -23,6 +23,7 @@ class GripperNode(Node):
         self.baud = d('baudrate', 115200).value
         self.rate = d('poll_rate_hz', 50.0).value
         self.joint = d('joint_name', 'robotiq_85_left_knuckle_joint').value
+        self.device_name = d('device_name', 'robotiq_2f_85').value
         self.max_open = d('max_opening', 0.085).value
         self.raw_open = d('raw_open', 3).value
         self.raw_closed = d('raw_closed', 228).value
@@ -89,7 +90,7 @@ class GripperNode(Node):
         self._publish_diag(s)
 
     def _publish_diag(self, s):
-        m = DiagnosticStatus(name='robotiq_2f_85', hardware_id=self.port)
+        m = DiagnosticStatus(name=self.device_name, hardware_id=self.port)
         if s is None:
             m.level, m.message = DiagnosticStatus.ERROR, 'no communication'
         else:
