@@ -8,7 +8,7 @@ import time
 
 from dsr_robotiq2f.driver import FAULTS, Robotiq2F
 
-DEFAULT_PORT = '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C90002140-if00'
+DEFAULT_PORT = '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C6A015350-if00'  # Hand-E adapter (config/hande.yaml)
 
 
 def main(argv=None):
@@ -34,6 +34,9 @@ def main(argv=None):
     print('status:', s, '|', FAULTS.get(s.fault, s.fault))
     if a.status_only:
         return
+    if input('This RE-ACTIVATES the gripper and moves the fingers through their full range.\n'
+             'Hands and objects clear. Type EXECUTE: ').strip() != 'EXECUTE':
+        raise SystemExit('not confirmed; nothing moved')
     g.reset(); wait(0.5)
     g.request_activate()
     t0 = time.time()

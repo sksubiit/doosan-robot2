@@ -15,6 +15,7 @@ gripper:
     default_force: 60
     max_speed: 255
     max_force: 120              # raw 0-255 cap; conservative until force is calibrated
-    max_effort_n: 185.0         # UNVERIFIED: N that maps to raw force 255. Check the Hand-E manual for this
+    max_effort_n: 185.0         # UNVERIFIED linear guess: N that maps to raw force 255 (manual: grip force 20-185 N, mapping not stated). See README
                                 # unit's version (the C10 manual lists 50-525 N). Raw max_force above is the real limit.
     auto_activate: false
+    # Added 2026-12-01 (defaults shown; see README): status_timeout_s 0.5, goal_timeout_s 8.0, reconnect_period_s 1.0

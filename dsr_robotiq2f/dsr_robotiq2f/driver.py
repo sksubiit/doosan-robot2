@@ -74,6 +74,15 @@ class Robotiq2F:
     def close(self):
         self._c.close()
 
+    def reconnect(self):
+        """Close and reopen the serial port (after the adapter was unplugged or the link stalled)."""
+        with self._lock:
+            try:
+                self._c.close()
+            except Exception:  # noqa: BLE001
+                pass
+            return bool(self._c.connect())
+
     def status(self):
         with self._lock:
             r = self._c.read_input_registers(IN_REG, 3, slave=self.slave)

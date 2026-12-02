@@ -17,7 +17,7 @@ setup(
     zip_safe=True,
     maintainer='sksub',
     maintainer_email='noreply@example.com',
-    description='Robotiq 2F-85 gripper over Modbus RTU',
+    description='Robotiq 2F-85 / Hand-E gripper over Modbus RTU',
     license='Apache License 2.0',
     tests_require=['pytest'],
     entry_points={

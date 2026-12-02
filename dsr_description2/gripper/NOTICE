@@ -42,3 +42,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ---
 
 ==============================================================================
+
+Component: meshes/gripper/hande/*.dae and the Hand-E link dimensions in hande_tool.xacro
+Originally from: AGH-CEAI robotiq_hande_description (https://github.com/AGH-CEAI/robotiq_hande_description),
+commit f0f1a87180c21f04661d515186a891dfc422c111. Meshes copied unmodified; the xacro was rewritten for this setup.
+License: Apache License 2.0 - see meshes/gripper/hande/LICENSE-APACHE-2.0

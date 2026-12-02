@@ -3,7 +3,7 @@
 <package format="3">
   <name>dsr_robotiq2f</name>
   <version>0.1.0</version>
-  <description>Robotiq 2F-85 gripper driver (Modbus RTU over USB/RS-485) with a ROS 2 node, GripperCommand action and state topics.</description>
+  <description>Robotiq 2F-85 / Hand-E gripper driver (Modbus RTU over USB/RS-485) with a ROS 2 node, GripperCommand action and state topics.</description>
   <maintainer email="noreply@example.com">sksub</maintainer>
   <license>Apache License 2.0</license>
 

@@ -11,6 +11,7 @@
   <xacro:arg name="gripper_prefix"      default=""/>             <!-- ex) dsr01_ -->
   <xacro:arg name="gripper_parent_link" default="link_6"/>
 
+  <xacro:arg name="hande_fingers"       default="fixed"/>        <!-- hande_on_ft only: fixed (real robot) | moving (simulation) -->
   <xacro:arg name="use_gazebo"          default="false"/>
   <xacro:arg name="use_mujoco"          default="false"/>
   <xacro:arg name="mujoco_model"        default=""/>
@@ -116,10 +117,10 @@
 
   </xacro:if>
 
-  <!-- Robotiq Hand-E on the F/T sensor as a rigid tool (visual + collision only). Off by default. -->
+  <!-- Robotiq Hand-E on the F/T sensor (meshes + collision; finger motion only in simulation). Off by default. -->
   <xacro:if value="${gr == 'hande_on_ft'}">
     <xacro:include filename="$(find dsr_description2)/gripper/hande_tool.xacro"/>
-    <xacro:hande_on_ft parent="$(arg gripper_parent_link)" prefix="$(arg gripper_prefix)"/>
+    <xacro:hande_on_ft parent="$(arg gripper_parent_link)" prefix="$(arg gripper_prefix)" fingers="$(arg hande_fingers)"/>
   </xacro:if>
 
   </xacro:unless>

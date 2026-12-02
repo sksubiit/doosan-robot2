@@ -79,11 +79,28 @@
     <disable_collisions link1="gripper_tcp_closed" link2="gripper_tcp_opened" reason="Adjacent"/>
   </xacro:if>
 
-  <!-- Hand-E rigid tool (gripper:=hande_on_ft). The cylinder is coaxial with joint 6, so turning joint 6 cannot change its contact with link_5. -->
+  <!-- Hand-E on the F/T sensor (gripper:=hande_on_ft): parts of one tool never collide with each other; the tool is coaxial with joint 6,
+       so turning joint 6 cannot change its body contact with link_5. -->
   <xacro:if value="${grip == 'hande_on_ft'}">
+    <disable_collisions link1="hande_tool" link2="hande_coupler" reason="Adjacent"/>
+    <disable_collisions link1="hande_tool" link2="hande_body" reason="Adjacent"/>
+    <disable_collisions link1="hande_tool" link2="hande_left_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_tool" link2="hande_right_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_coupler" link2="hande_body" reason="Adjacent"/>
+    <disable_collisions link1="hande_coupler" link2="hande_left_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_coupler" link2="hande_right_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_body" link2="hande_left_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_body" link2="hande_right_finger" reason="Adjacent"/>
+    <disable_collisions link1="hande_left_finger" link2="hande_right_finger" reason="Adjacent"/>
     <disable_collisions link1="hande_tool" link2="link_6" reason="Adjacent"/>
-    <disable_collisions link1="hande_tool" link2="link_5" reason="User"/>
-    <disable_collisions link1="hande_tcp" link2="hande_tool" reason="Adjacent"/>
-    <disable_collisions link1="hande_tcp" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_tool" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="hande_coupler" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_coupler" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="hande_body" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_body" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="hande_left_finger" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_left_finger" link2="link_5" reason="Adjacent"/>
+    <disable_collisions link1="hande_right_finger" link2="link_6" reason="Adjacent"/>
+    <disable_collisions link1="hande_right_finger" link2="link_5" reason="Adjacent"/>
   </xacro:if>
 </robot>
