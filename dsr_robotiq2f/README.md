@@ -44,7 +44,10 @@ Bench check without ROS: `python3 -m dsr_robotiq2f.gripper_check --port <by-id p
 `PYTHONPATH=test:.:$PYTHONPATH python3 -m pytest -q test` (source ROS first). `test/fake_hande.py` simulates the register behaviour; tests run in
 their own ROS domain (97) so they cannot reach a real gripper node.
 
-## Safety behaviour (software; hardware behaviour to be confirmed on the unit)
+## Safety behaviour (software; hardware behaviour UNVERIFIED on the unit)
+Status: software and simulation tests pass; nothing here is validated on the real gripper. An independent hardware means of stopping gripper
+actuation is a mandatory prerequisite for finger motion; removing 24 V by a plug or switch is **not** a verified emergency stop. The mounted finger
+alignment differs from the robot model (observed 2026-12-02). No automatic recovery after an abnormal stop: inspect first.
 - The robot's emergency stop does **not** act on the gripper (separate USB/RS-485 link and supply path unless wired otherwise).
   Stop the fingers with `ros2 service call /gripper/stop std_srvs/srv/Trigger`, by cancelling the goal, or by removing gripper power.
 - Node shutdown sends a stop if a goal is running or the fingers are moving. If the process is killed hard, no stop is sent: the gripper
