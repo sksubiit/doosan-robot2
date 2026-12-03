@@ -268,3 +268,24 @@ def test_activation_is_refused_during_a_goal_and_goals_during_activation(rig):
     rig.node._activating.set()
     assert rig.node._on_goal(Goal(0.02)) == GoalResponse.REJECT
     rig.node._activating.clear()
+
+
+def test_a_single_missed_reply_is_retried_but_two_in_a_row_are_a_loss():
+    r = Rig()
+    r.alive = False
+    r.t.join(1)                      # poll by hand
+    real, fail = r.fake.status, [1]
+
+    def flaky():
+        if fail[0] > 0:
+            fail[0] -= 1
+            raise IOError('no response')
+        return real()
+
+    r.fake.status = flaky
+    r.node._poll()
+    assert r.node.status is not None and r.node.missed_reads == 1 and r.fake.reconnects == 0
+    fail[0] = 2
+    r.node._poll()
+    assert r.node.status is None and r.node.missed_reads == 1
+    r.node.destroy_node()

@@ -44,6 +44,10 @@ Bench check without ROS: `python3 -m dsr_robotiq2f.gripper_check --port <by-id p
 `PYTHONPATH=test:.:$PYTHONPATH python3 -m pytest -q test` (source ROS first). `test/fake_hande.py` simulates the register behaviour; tests run in
 their own ROS domain (97) so they cannot reach a real gripper node.
 
+## Missed replies
+An isolated missed status reply is retried once immediately and logged as a warning with a running count; two failures in a row are treated as
+lost communication (status ERROR, reconnect). The retry hides nothing about the link: watch the count and fix the cabling if it grows.
+
 ## Safety behaviour (software; hardware behaviour UNVERIFIED on the unit)
 Status: software and simulation tests pass; nothing here is validated on the real gripper. An independent hardware means of stopping gripper
 actuation is a mandatory prerequisite for finger motion; removing 24 V by a plug or switch is **not** a verified emergency stop. The mounted finger

@@ -56,6 +56,7 @@ class GripperNode(Node):
         self._status_time = 0.0       # monotonic time of that status
         self._comm_ok = True
         self._last_reconnect = 0.0
+        self.missed_reads = 0         # single missed replies recovered by the immediate retry (long cable / noisy link)
         self._busy = False
         self._lock = threading.Lock()
         self._warned_effort = False
@@ -105,9 +106,21 @@ class GripperNode(Node):
     def _fresh(self):
         return self.status is not None and (time.monotonic() - self._status_time) <= self.status_timeout
 
+    def _read_status(self):
+        """One immediate retry: an isolated missed reply must not count as lost communication. Two failures in a row do."""
+        try:
+            return self.drv.status()
+        except Exception as e:  # noqa: BLE001
+            if not self._comm_ok:
+                raise
+            s = self.drv.status()
+            self.missed_reads += 1
+            self.get_logger().warn(f'missed one status reply, retry succeeded ({self.missed_reads} so far): {e}')
+            return s
+
     def _poll(self):
         try:
-            s = self.drv.status()
+            s = self._read_status()
         except Exception as e:  # noqa: BLE001
             self.status = None  # never leave an old status behind: goals must not be judged on stale data
             if self._comm_ok:
